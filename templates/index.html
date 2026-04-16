@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial; background: #1e1e2f; color: white; text-align: center; padding-top: 100px; }
+        input { padding: 12px; width: 250px; border-radius: 8px; border: none; font-size: 16px; }
+        button { padding: 12px 24px; border: none; background: #4CAF50; color: white; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>🌤 5-Day Weather Forecast</h1>
+    <p>Enter a city to see current conditions and the week ahead.</p>
+    <form action="/weather" method="post">
+        <input type="text" name="city" placeholder="e.g. Nottingham" required>
+        <button type="submit">Get Forecast</button>
+    </form>
+</body>
+</html>

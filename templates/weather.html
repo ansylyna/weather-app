@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forecast for {{ data.city }}</title>
+    <style>
+        body { font-family: Arial; background: #121212; color: white; text-align: center; padding: 20px; }
+        .current-card { background: #1f1f2e; padding: 25px; border-radius: 15px; display: inline-block; margin-bottom: 30px; border: 2px solid #4CAF50; min-width: 300px; }
+        .forecast-container { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .day-card { background: #252535; padding: 15px; border-radius: 10px; width: 130px; border: 1px solid #444; }
+        .temp-max { color: #ff4d4d; font-weight: bold; font-size: 1.1em; }
+        .temp-min { color: #4da6ff; font-size: 0.9em; }
+        img { width: 64px; }
+        .back-link { color: #4CAF50; text-decoration: none; display: inline-block; margin-top: 30px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="current-card">
+        <h1>{{ data.city }}</h1>
+        <h2 style="font-size: 3.5em; margin: 10px 0;">{{ data.current_temp }}°C</h2>
+        <p style="text-transform: capitalize; font-size: 1.2em;">{{ data.current_cond }}</p>
+    </div>
+
+    <h3>Upcoming 5-Day Forecast</h3>
+    <div class="forecast-container">
+        {% for day in data.forecast %}
+        <div class="day-card">
+            <p style="font-size: 0.8em; margin-bottom: 5px; color: #aaa;">{{ day.date }}</p>
+            <img src="https:{{ day.icon }}" alt="weather-icon">
+            <div class="temp-max">{{ day.max_temp }}°C</div>
+            <div class="temp-min">{{ day.min_temp }}°C</div>
+            <p style="font-size: 0.75em; margin-top: 8px;">{{ day.condition }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <a href="/" class="back-link">🔙 Search Another City</a>
+</body>
+</html>
